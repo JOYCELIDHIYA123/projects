@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <title>Document</title>
+</head>
+<style>
+    body{
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .cointainer{
+        background: #ffffff;
+        padding: 30px 35px;
+        width: 320px;
+        border-radius: 15px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+
+    h1{
+        margin-bottom: 20px;
+        font-size: 22px;
+        color: #333;
+    }
+
+    input{
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        outline: none;
+        margin-bottom: 15px;
+    }
+
+    input:focus{
+        border-color: #667eea;
+    }
+
+    button{
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        background-color: #667eea;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    button:hover{
+        background-color: #5a67d8;
+        transform: translateY(-2px);
+    }
+
+    #qrcode{
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+    }
+</style>
+
+<body>
+    <div class="cointainer">
+        <h1>QR Code generator</h1>
+        <input type="text" id="text" placeholder="Enter text or  URL">
+        <button onclick="generateQRCode()">generateQRCode</button>
+        <div id="qrcode"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  function generateQRCode(){
+    const text=document.getElementById("text").value;
+    const qrcodeContainer=document.getElementById("qrcode");
+
+    qrcodeContainer.innerHTML="";
+    if(text.trim() !==""){
+        new QRCode(qrcodeContainer,{
+            text:text,
+            width:128,
+            height:128
+        });
+    
+    }
+  }
+</script>
+</body>
+</html>

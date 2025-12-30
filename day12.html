@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Dom manipulation</title>
+</head>
+<style>
+    *{
+        box-sizing: border-box;
+    }
+
+    body{
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Main card */
+    body > div, 
+    body > form{
+        background: #ffffff;
+        padding: 30px 35px;
+        border-radius: 16px;
+        box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    }
+
+    form{
+        width: 340px;
+        margin-bottom: 20px;
+    }
+
+    /* Inputs */
+    input{
+        width: 100%;
+        padding: 12px 14px;
+        margin-bottom: 15px;
+        font-size: 15px;
+        border-radius: 10px;
+        border: 1.5px solid #ccc;
+        outline: none;
+        transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus{
+        border-color: #c33764;
+        box-shadow: 0 0 0 3px rgba(195,55,100,0.25);
+    }
+
+    /* Submit buttons */
+    input[type="submit"]{
+        background: linear-gradient(135deg, #c33764, #1d2671);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    input[type="submit"]:hover{
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+
+    /* Search form */
+    input[type="search"]{
+        border-radius: 10px;
+    }
+
+    /* Data display */
+    #data{
+        display: block;
+        margin-top: 15px;
+        text-align: center;
+        font-size: 14px;
+        color: #333;
+    }
+</style>
+
+<body>
+  <form onsubmit="setValue()">
+    <input type="name" id="name" placeholder="Enter your name" />
+    <input type="email" id="email" placeholder="Enter your email" />
+    <input type="number" id="number" placeholder="Enter your number" />
+
+    <input type="submit" value="login">
+  </form>  
+  <form action="" onsubmit="return getValue()">
+    <input type="search" id="se">
+    <input type="submit">
+
+  </form>
+  <span id="data"></span>
+  <script>
+    function setValue(){
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let number = document.getElementById("number",).value;
+    localStorage.setItem("name", name);
+    localStorage.setItem("email", email);   
+    localStorage.setItem("number", number);
+    return true;
+    console.log("suscess");
+   
+}
+function getValue(){
+   localStorage.clear();
+    return true;
+}
+  </script>
+</body>
+</html>
